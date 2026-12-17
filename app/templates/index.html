@@ -91,7 +91,11 @@
     {% endfor %}
 </div>
 
+{% if demo_mode %}
+<p>Local demo: live data refresh is disabled. Use the API docs to add sample records.</p>
+{% else %}
 <button onclick="refreshData()">🔄 Refresh Data</button>
+{% endif %}
 
 <script>
     function refreshData() {

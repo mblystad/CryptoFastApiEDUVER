@@ -30,53 +30,41 @@ Logo:
 <img src="https://github.com/mblystad/CryptoFastApiEDUVER/blob/master/app/static/logo.png" width="100" alt="logo">
 ---
 
-## 📦 Getting Started
+## Getting started
 
-### 1. Clone the repository
+### Local demo (no database server or API calls)
 
-```bash
-git clone https://github.com/your-username/crypto-insight-dashboard.git
-cd crypto-insight-dashboard
-````
+Python 3.11 or 3.12 is recommended.
 
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
+```sh
+git clone https://github.com/mblystad/CryptoFastApiEDUVER.git
+cd CryptoFastApiEDUVER
+python -m venv .venv
 ```
 
-### 3. Set up environment variables
+Activate the environment with `source .venv/bin/activate` on macOS/Linux or
+`.\.venv\Scripts\Activate.ps1` in Windows PowerShell.
 
-Copy the `.env.example` file and configure it with your own PostgreSQL connection string.
-
-```bash
-cp .env.example .env
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app
 ```
 
-Your connection string should look something like:
+Open http://127.0.0.1:8000/ for the dashboard or http://127.0.0.1:8000/docs
+for the API form. The demo creates an empty SQLite database locally. You can
+add fictional records via the POST endpoint in the API form. It does not
+contact data providers; live refresh is disabled.
 
-```
-postgresql://neondb_owner:YOUR_SECRET@ep-cool-fire.neon.tech/neondb?sslmode=require
-```
+### Optional live mode with PostgreSQL
 
-You can get this by signing up for a free database at [Neon.tech](https://neon.tech).
+1. Create a **new** PostgreSQL database you control and copy `.env.example` to
+   `.env`. Supply your own connection string. Do not commit `.env`.
+2. Run `python -m app.db.bootstrap` to create the schema and tables.
+3. Run `python -m uvicorn app.main:app` on the default local port.
 
-### 4. Apply database migrations
-
-```bash
-alembic upgrade head
-```
-
-### 5. Run the application
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Then open your browser at:
-👉 [http://127.0.0.1:8000](http://127.0.0.1:8000)
-
----
+The historical Alembic files are incremental changes, not a fresh-database
+setup or an automatic migration for an old database. Live refresh depends on
+CoinGecko and news providers and can fail or be rate-limited.
 
 ## 🔄 6. Updating the Dashboard
 
