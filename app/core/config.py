@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------ #
     ENVIRONMENT: str = "development"          # dev / prod / staging …
     DEBUG: bool = True                        # toggles verbose logging
-    SQLALCHEMY_DATABASE_URI: str              # ← loaded from .env
+    SQLALCHEMY_DATABASE_URI: str = "sqlite:///crypto_demo.sqlite3"
 
     # ------------------------------------------------------------------ #
     # pydantic-settings inner config                                     #

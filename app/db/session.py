@@ -1,11 +1,14 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.engine import make_url
 from app.core.config import settings  # We'll define this in Step 4
 
-# Create the SQLAlchemy engine using the database URL from the config
+demo_mode = make_url(settings.SQLALCHEMY_DATABASE_URI).get_backend_name() == "sqlite"
+
 engine = create_engine(
     settings.SQLALCHEMY_DATABASE_URI,  # This will typically be a PostgreSQL connection string
-    pool_pre_ping=True  # Helps detect stale connections and reconnect automatically
+    pool_pre_ping=True,
+    execution_options={"schema_translate_map": {"reporting_schema": None}} if demo_mode else {},
 )
 
 # Create a sessionmaker factory bound to the engine
